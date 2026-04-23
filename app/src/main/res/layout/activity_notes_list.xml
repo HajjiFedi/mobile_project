@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    activity_notes_list.xml — Layout for the home screen (NotesListActivity).
+
+    Structure (as taught in layout.pptx):
+      - Root: RelativeLayout (lets us position the FAB at bottom-right)
+        ├── LinearLayout (vertical) — holds the toolbar title + SearchView + RecyclerView
+        │     ├── TextView   — app title bar
+        │     ├── SearchView — search bar at the top
+        │     └── RecyclerView — the scrollable list of notes
+        └── FloatingActionButton — "+" button pinned to bottom-right corner
+-->
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/colorBackground">
+
+    <!-- Top bar + search + list stacked vertically -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!--
+            Header bar — RelativeLayout so we can put the title on the LEFT
+            and the Logout button on the RIGHT at the same time.
+        -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/colorPrimary"
+            android:padding="12dp">
+
+            <!-- App title — left side -->
+            <TextView
+                android:id="@+id/textAppTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/app_name"
+                android:textColor="@color/white"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:layout_centerVertical="true"
+                android:layout_alignParentStart="true" />
+
+            <!-- Logout button — right side -->
+            <Button
+                android:id="@+id/btnLogout"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Logout"
+                android:textColor="@color/white"
+                android:textSize="12sp"
+                android:backgroundTint="@color/colorPrimaryDark"
+                android:layout_centerVertical="true"
+                android:layout_alignParentEnd="true"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp" />
+
+        </RelativeLayout>
+
+        <!-- SearchView — user types a keyword to filter notes -->
+        <!-- android:iconifiedByDefault="false" keeps it always open (not collapsed into an icon) -->
+        <SearchView
+            android:id="@+id/searchView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/white"
+            android:queryHint="@string/search_hint"
+            android:iconifiedByDefault="false"
+            android:padding="4dp" />
+
+        <!-- Divider line between search and list -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/colorPrimary" />
+
+        <!-- Empty state message — shown only when there are no notes -->
+        <TextView
+            android:id="@+id/textEmpty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/no_notes"
+            android:textColor="@color/textLight"
+            android:textSize="15sp"
+            android:gravity="center"
+            android:padding="32dp"
+            android:visibility="gone" />
+
+        <!--
+            RecyclerView — the scrollable list of notes.
+            layout_weight="1" means it takes all remaining vertical space
+            (pushed down by the SearchView, pushes up against the FAB).
+        -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerViewNotes"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:paddingBottom="80dp"
+            android:clipToPadding="false"
+            android:padding="8dp" />
+
+    </LinearLayout>
+
+    <!--
+        FloatingActionButton — the "+" button to start scanning.
+        alignParentBottom + alignParentEnd pins it to the bottom-right corner.
+        This is a Material Design component already included in the material library.
+    -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fabScan"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_alignParentEnd="true"
+        android:layout_margin="24dp"
+        android:contentDescription="Scan a document"
+        app:srcCompat="@android:drawable/ic_menu_camera"
+        app:backgroundTint="@color/colorAccent" />
+
+</RelativeLayout>

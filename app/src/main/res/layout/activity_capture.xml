@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    activity_capture.xml — The camera screen layout.
+
+    Structure:
+      Root: FrameLayout — chosen because it stacks children ON TOP of each other.
+        ├── PreviewView  — fills the ENTIRE screen with the live camera feed
+        ├── TextView     — "Processing..." overlay, hidden by default, shown during OCR
+        └── LinearLayout — bottom bar with the Scan button and a cancel button
+              ├── Button  — Cancel (goes back)
+              └── Button  — Scan (takes photo + runs OCR)
+
+    Why FrameLayout?
+    Because we want the buttons to FLOAT over the camera preview.
+    LinearLayout would stack them below the preview (wasting screen space).
+    FrameLayout layers children on top of each other like a stack of papers.
+-->
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/black">
+
+    <!--
+        PreviewView — shows the live camera feed.
+        match_parent on both width and height = fills the whole screen.
+        This widget comes from the camera-view CameraX library.
+    -->
+    <androidx.camera.view.PreviewView
+        android:id="@+id/previewView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!--
+        Processing overlay — shown while ML Kit is reading the text.
+        Centered on screen, hidden (gone) by default.
+        Made visible in Java when the scan button is tapped.
+    -->
+    <TextView
+        android:id="@+id/textProcessing"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:text="Reading text..."
+        android:textColor="@color/white"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:background="#AA000000"
+        android:padding="16dp"
+        android:visibility="gone" />
+
+    <!--
+        Bottom bar — floats over the camera preview at the bottom of the screen.
+        layout_gravity="bottom" pushes it to the bottom of the FrameLayout.
+        Contains Cancel (left) and Scan (right) buttons side by side.
+    -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:orientation="horizontal"
+        android:background="#AA000000"
+        android:padding="16dp">
+
+        <!-- Cancel button — goes back to NotesListActivity without scanning -->
+        <Button
+            android:id="@+id/btnCancel"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Cancel"
+            android:textColor="@color/white"
+            android:backgroundTint="@color/textLight"
+            android:layout_marginEnd="8dp" />
+
+        <!-- Scan button — takes photo and runs OCR -->
+        <Button
+            android:id="@+id/btnScan"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Scan"
+            android:textColor="@color/white"
+            android:backgroundTint="@color/colorAccent" />
+
+    </LinearLayout>
+
+</FrameLayout>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!--
+        CAMERA permission — required to use the device camera.
+        Android will show a popup asking the user to allow/deny when the app first opens CaptureActivity.
+    -->
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <!--
+        INTERNET permission — required for any network call (HuggingFace API).
+        Unlike CAMERA, this permission is granted automatically — no popup shown to user.
+    -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-feature android:name="android.hardware.camera" android:required="true" />
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.SmartScanNotes"
+        tools:targetApi="31">
+
+        <!--
+            LoginActivity is now the LAUNCHER — the first screen that opens.
+            It immediately skips to NotesListActivity if the user is already logged in.
+        -->
+        <activity
+            android:name=".activities.LoginActivity"
+            android:exported="true"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Home screen — shown after successful login -->
+        <activity
+            android:name=".activities.NotesListActivity"
+            android:exported="false" />
+
+        <!--
+            CaptureActivity — configChanges tells Android NOT to destroy and
+            recreate this Activity when the screen rotates or the keyboard appears.
+            Without this, the camera would flicker and restart on every rotation.
+            Instead, we handle the rotation ourselves (the camera preview adjusts automatically).
+        -->
+        <activity
+            android:name=".activities.CaptureActivity"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|keyboardHidden" />
+
+        <!-- Step 5: NoteDetailActivity (view/edit/summarize a note) -->
+        <activity
+            android:name=".activities.NoteDetailActivity"
+            android:exported="false" />
+
+    </application>
+
+</manifest>

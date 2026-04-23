@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    activity_note_detail.xml — Note detail screen layout.
+
+    Structure:
+      Root: LinearLayout (vertical) — stacks header + scrollable content
+        ├── RelativeLayout  — header bar: Back (left) + Save (right)
+        └── ScrollView      — makes ALL content below scrollable
+              └── LinearLayout (vertical) — content column
+                    ├── TextView   — "Title" label
+                    ├── EditText   — editable note title
+                    ├── View       — divider line
+                    ├── TextView   — "Scanned Text" label
+                    ├── TextView   — raw OCR text (read-only, scrollable box)
+                    ├── Button     — "Summarize with AI"
+                    ├── TextView   — "Summary" label (hidden until summary exists)
+                    └── TextView   — AI summary result (hidden until summary exists)
+
+    Why ScrollView?
+    Because on small screens the content (title + raw text + summary) might
+    not fit. ScrollView lets the user scroll down to see everything.
+    IMPORTANT: ScrollView can only have ONE direct child — that's why we put
+    a LinearLayout inside it to hold multiple children.
+-->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/colorBackground">
+
+    <!-- ── Header bar ─────────────────────────────────────── -->
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/colorPrimary"
+        android:padding="12dp">
+
+        <!-- Back button — left side -->
+        <Button
+            android:id="@+id/btnBack"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="← Back"
+            android:textColor="@color/white"
+            android:textSize="13sp"
+            android:backgroundTint="@color/colorPrimaryDark"
+            android:layout_centerVertical="true"
+            android:layout_alignParentStart="true"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp" />
+
+        <!-- Screen title — center -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Note Detail"
+            android:textColor="@color/white"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:layout_centerInParent="true" />
+
+        <!-- Save button — right side -->
+        <Button
+            android:id="@+id/btnSave"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Save"
+            android:textColor="@color/white"
+            android:textSize="13sp"
+            android:backgroundTint="@color/colorAccent"
+            android:layout_centerVertical="true"
+            android:layout_alignParentEnd="true"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp" />
+
+    </RelativeLayout>
+
+    <!-- ── Scrollable content ─────────────────────────────── -->
+    <!--
+        ScrollView wraps everything below the header so the user
+        can scroll if the content is taller than the screen.
+    -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <!-- Single child of ScrollView — holds all content widgets -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <!-- "Title" label -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Title"
+                android:textColor="@color/textLight"
+                android:textSize="12sp"
+                android:textAllCaps="true"
+                android:layout_marginBottom="4dp" />
+
+            <!--
+                Editable title field.
+                The user can type their own title here.
+                inputType="textCapSentences" auto-capitalizes the first letter.
+            -->
+            <EditText
+                android:id="@+id/editTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/untitled"
+                android:inputType="textCapSentences"
+                android:textColor="@color/textDark"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:background="@color/white"
+                android:padding="12dp"
+                android:layout_marginBottom="16dp" />
+
+            <!-- Divider line -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/colorPrimary"
+                android:layout_marginBottom="16dp" />
+
+            <!-- "Scanned Text" label -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Scanned Text"
+                android:textColor="@color/textLight"
+                android:textSize="12sp"
+                android:textAllCaps="true"
+                android:layout_marginBottom="4dp" />
+
+            <!--
+                Raw OCR text display — read-only (not editable).
+                minHeight="120dp" ensures it has some height even if text is short.
+                The user can scroll within this box if the text is long.
+            -->
+            <TextView
+                android:id="@+id/textRawContent"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="120dp"
+                android:background="@color/white"
+                android:padding="12dp"
+                android:textColor="@color/textDark"
+                android:textSize="14sp"
+                android:gravity="top"
+                android:layout_marginBottom="16dp" />
+
+            <!--
+                Summarize button — triggers the HuggingFace API call (Step 6).
+                Full width, accent color.
+            -->
+            <Button
+                android:id="@+id/btnSummarize"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="✦ Summarize with AI"
+                android:textColor="@color/white"
+                android:backgroundTint="@color/colorPrimary"
+                android:layout_marginBottom="16dp" />
+
+            <!--
+                "Summary" label — hidden until a summary is available.
+                Made visible in Java after the AI call returns.
+            -->
+            <TextView
+                android:id="@+id/labelSummary"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="AI Summary"
+                android:textColor="@color/textLight"
+                android:textSize="12sp"
+                android:textAllCaps="true"
+                android:layout_marginBottom="4dp"
+                android:visibility="gone" />
+
+            <!--
+                Summary text box — hidden until a summary is available.
+                Shows the result returned by HuggingFace API.
+            -->
+            <TextView
+                android:id="@+id/textSummary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="80dp"
+                android:background="@color/white"
+                android:padding="12dp"
+                android:textColor="@color/textDark"
+                android:textSize="14sp"
+                android:gravity="top"
+                android:visibility="gone" />
+
+        </LinearLayout>
+    </ScrollView>
+
+</LinearLayout>

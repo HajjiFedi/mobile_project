@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">SmartScanNotes</string>
+    <string name="search_hint">Search notes…</string>
+    <string name="no_notes">No notes yet. Tap + to scan a document.</string>
+    <string name="delete">Delete</string>
+    <string name="untitled">Untitled Note</string>
+</resources>

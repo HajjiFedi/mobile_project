@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- App primary color (deep blue) -->
+    <color name="colorPrimary">#1565C0</color>
+    <color name="colorPrimaryDark">#0D47A1</color>
+
+    <!-- Accent color used for the FAB button (amber/orange) -->
+    <color name="colorAccent">#FF6F00</color>
+
+    <!-- Background of the notes list screen -->
+    <color name="colorBackground">#F0F4F8</color>
+
+    <!-- Text colors -->
+    <color name="textDark">#212121</color>
+    <color name="textLight">#757575</color>
+
+    <!-- Note card background -->
+    <color name="cardBackground">#FFFFFF</color>
+</resources>

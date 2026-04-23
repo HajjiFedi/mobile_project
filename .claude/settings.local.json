@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -m markitdown \"C:\\\\Users\\\\fedi\\\\Downloads\\\\SQLite-cours.pptx\")",
+      "Bash(pip install:*)",
+      "Bash(python -m markitdown \"C:\\\\Users\\\\fedi\\\\Downloads\\\\files-storage.pptx\")",
+      "Bash(python -m markitdown \"C:\\\\Users\\\\fedi\\\\Downloads\\\\Les listes.pptx\")",
+      "Bash(python -m markitdown \"C:\\\\Users\\\\fedi\\\\Downloads\\\\layout.pptx\")",
+      "Bash(python -m markitdown \"C:\\\\Users\\\\fedi\\\\Downloads\\\\presentation3.pdf\")",
+      "Bash(pandoc --track-changes=all \"C:\\\\Users\\\\fedi\\\\Downloads\\\\Projet Android 2BD.docx\" -o \"C:\\\\Users\\\\fedi\\\\Downloads\\\\projet_android.md\")",
+      "Read(//c/Users/fedi/Downloads/**)",
+      "Bash(python -m markitdown \"C:\\\\Users\\\\fedi\\\\Downloads\\\\Projet Android 2BD.docx\")"
+    ]
+  }
+}

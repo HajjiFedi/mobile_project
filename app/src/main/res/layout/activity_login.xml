@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    activity_login.xml — Login/Register screen layout.
+
+    Structure (LinearLayout vertical, centered on screen):
+      ├── TextView  — App title
+      ├── TextView  — Subtitle
+      ├── EditText  — Email input
+      ├── EditText  — Password input
+      ├── TextView  — Error message (hidden by default)
+      ├── Button    — Login
+      └── Button    — Register (creates a new account)
+-->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="32dp"
+    android:background="@color/colorBackground">
+
+    <!-- App title -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/app_name"
+        android:textSize="32sp"
+        android:textStyle="bold"
+        android:textColor="@color/colorPrimary"
+        android:layout_marginBottom="8dp" />
+
+    <!-- Subtitle -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Sign in to your notes"
+        android:textSize="14sp"
+        android:textColor="@color/textLight"
+        android:layout_marginBottom="40dp" />
+
+    <!--
+        EditText for email.
+        inputType="textEmailAddress" shows the email keyboard (@ key visible).
+    -->
+    <EditText
+        android:id="@+id/editEmail"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Email address"
+        android:inputType="textEmailAddress"
+        android:background="@color/white"
+        android:padding="14dp"
+        android:layout_marginBottom="12dp"
+        android:textColor="@color/textDark"
+        android:textColorHint="@color/textLight" />
+
+    <!--
+        EditText for password.
+        inputType="textPassword" hides the characters as dots.
+    -->
+    <EditText
+        android:id="@+id/editPassword"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Password"
+        android:inputType="textPassword"
+        android:background="@color/white"
+        android:padding="14dp"
+        android:layout_marginBottom="8dp"
+        android:textColor="@color/textDark"
+        android:textColorHint="@color/textLight" />
+
+    <!--
+        Error message — invisible by default (visibility="gone").
+        Made visible in Java when login/register fails.
+    -->
+    <TextView
+        android:id="@+id/textError"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="#D32F2F"
+        android:textSize="13sp"
+        android:gravity="center"
+        android:layout_marginBottom="16dp"
+        android:visibility="gone" />
+
+    <!-- Login button -->
+    <Button
+        android:id="@+id/btnLogin"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Login"
+        android:backgroundTint="@color/colorPrimary"
+        android:textColor="@color/white"
+        android:layout_marginBottom="12dp" />
+
+    <!-- Register button — creates a new Firebase account -->
+    <Button
+        android:id="@+id/btnRegister"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Create account"
+        android:backgroundTint="@color/colorAccent"
+        android:textColor="@color/white" />
+
+</LinearLayout>
